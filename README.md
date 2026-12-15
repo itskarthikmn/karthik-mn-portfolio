@@ -85,14 +85,16 @@ Edit `src/data/profile.ts`, then run `npm test` and `npm run build`.
 
 ### Link gates
 
-Some project links are held back until a security issue in that repository is fixed. They are controlled by `PUBLISH_GATES` in `src/data/profile.ts`; set an entry to `true` once its issue is resolved:
+Project links can be held back while a security issue in that repository is open. They are controlled by `PUBLISH_GATES` in `src/data/profile.ts`: `true` shows the link, `false` hides it. All four issues were resolved in December 2026, so every link is shown:
 
-| Gate | Hides | Resolve first |
+| Gate | Controls | Resolved by |
 | --- | --- | --- |
-| `bandhavyaCode` | Bandhavya Trophy source link | Revoke the Gmail app password still readable in commit history |
-| `freshFruitsLive` | Fresh Fruits live-site link | Switch the live site to Razorpay test keys |
-| `antharJalaCode` | Anthar-Jala Watch source link | Restrict the Google Maps key; require sign-in in Firebase rules |
-| `jarvisCode` | Personal AI Jarvis source link | Remove face photos and the trained model, and purge them from history |
+| `bandhavyaCode` | Bandhavya Trophy source link | Gmail app password revoked and purged from history |
+| `freshFruitsLive` | Fresh Fruits live-site link | Razorpay keys removed from the live site (payments off) |
+| `antharJalaCode` | Anthar-Jala Watch source link | Maps keys restricted to the app; database rules locked down |
+| `jarvisCode` | Personal AI Jarvis source link | Face photos and trained model purged from history |
+
+If you turn Fresh Fruits payments back on with live keys, consider setting `freshFruitsLive` to `false` or using Razorpay test keys.
 
 `SHOW_PHONE` controls whether the phone number appears in the Contact section (off by default).
 

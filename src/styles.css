@@ -1063,6 +1063,12 @@ ol {
 .case__foot .tags {
   flex: 1 1 320px;
 }
+.case__note {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: right;
+}
 .case__links {
   display: flex;
   flex-wrap: wrap;

@@ -98,6 +98,7 @@ export function ProjectCard({ project: p, index }: { project: Project; index: nu
               ))}
             </div>
           )}
+          {p.note && <p className="case__note">{p.note}</p>}
         </div>
       </div>
     </article>

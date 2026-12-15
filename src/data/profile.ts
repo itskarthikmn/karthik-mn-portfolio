@@ -26,6 +26,8 @@ export interface Project {
   liveUrl?: string;
   codeUrl?: string;
   extraLinks?: Link[];
+  /** Short note shown beside the links, e.g. a limitation of the live demo. */
+  note?: string;
   facts?: { label: string; value: string }[];
 }
 
@@ -33,22 +35,18 @@ const GITHUB = "https://github.com/itskarthikmn";
 
 /**
  * Links are withheld until the security issue noted against each one is fixed.
- * Flip a value to `true` once the matching item is resolved.
+ * All four were resolved in December 2026; set a value to `false` to hide a link again.
  *
- * - bandhavyaCode:   a Gmail app password is still readable in commit d640217.
- *                    Revoke it in the Google account first.
- * - freshFruitsLive: the live site runs Razorpay in live mode; a visitor testing
- *                    checkout could be charged. Switch to test keys first.
- * - antharJalaCode:  the Google Maps key is unrestricted and the README advises
- *                    open Firebase read/write rules. Restrict the key and the rules.
- * - jarvisCode:      100 face photos and a trained face model are in backend/auth/.
- *                    Remove them and purge them from history.
+ * - bandhavyaCode:   Gmail app password revoked and purged from history.
+ * - freshFruitsLive: Razorpay keys removed from the live site, so no real payments.
+ * - antharJalaCode:  Maps keys restricted to the app; database rules locked down.
+ * - jarvisCode:      face photos and trained model purged from history.
  */
 export const PUBLISH_GATES = {
-  bandhavyaCode: false,
-  freshFruitsLive: false,
-  antharJalaCode: false,
-  jarvisCode: false,
+  bandhavyaCode: true,
+  freshFruitsLive: true,
+  antharJalaCode: true,
+  jarvisCode: true,
 } as const;
 
 /** Phone number is kept off the public site (and out of the bundle) by default to avoid spam.
@@ -252,6 +250,7 @@ export const projects: Project[] = [
       alt: "Home page of the Fresh Fruits store with a basket of seasonal fruit",
     },
     liveUrl: PUBLISH_GATES.freshFruitsLive ? "https://freshfruitshop.vercel.app" : undefined,
+    note: PUBLISH_GATES.freshFruitsLive ? "Online payments are switched off on the live demo." : undefined,
     codeUrl: `${GITHUB}/Fresh-Fruits`,
   },
   {
