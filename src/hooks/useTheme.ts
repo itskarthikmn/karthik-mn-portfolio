@@ -10,7 +10,7 @@ function initial(): Theme {
   } catch {
     /* storage unavailable */
   }
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light"; // light by default; dark is available from the toggle
 }
 
 /** Light/dark theme: follows the OS by default, remembers an explicit choice. */
@@ -18,7 +18,7 @@ export function useTheme() {
   const [theme, setTheme] = useState<Theme>(initial);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0b1120" : "#0f172a");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0b0a1a" : "#1e1b4b");
   }, [theme]);
   const toggle = useCallback(() => {
     setTheme((t) => {

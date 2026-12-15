@@ -3,11 +3,11 @@ import { Section } from "../components/Section";
 
 export function Experience() {
   return (
-    <Section id="experience" eyebrow="Professional experience" title="Where I've worked">
+    <Section id="experience" eyebrow="Experience" title="Where I've worked">
       <ol className="timeline">
         {experience.map((r) => (
           <li key={r.company} className="timeline__item">
-            <article className="card role">
+            <article className="card role reveal">
               <header className="role__head">
                 <div>
                   <h3>{r.title}</h3>

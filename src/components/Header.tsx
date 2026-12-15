@@ -43,7 +43,9 @@ export function Header() {
           <span className="brand__mark" aria-hidden="true">
             KM
           </span>
-          <span className="brand__name">{profile.name}</span>
+          <span className="brand__name" aria-hidden="true">
+            {profile.name}
+          </span>
         </a>
 
         <nav aria-label="Primary" className="nav">

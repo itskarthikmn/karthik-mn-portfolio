@@ -6,7 +6,7 @@ export function Education() {
     <Section id="education" eyebrow="Education" title="Academic background">
       <div className="edu-grid">
         {education.map((e) => (
-          <article key={e.qualification} className="card edu">
+          <article key={e.qualification} className="card edu reveal">
             <p className="edu__period">{e.period}</p>
             <h3>{e.qualification}</h3>
             <p className="edu__inst">{e.institution}</p>

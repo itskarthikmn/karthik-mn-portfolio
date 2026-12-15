@@ -20,12 +20,12 @@ export function Contact() {
     <Section
       id="contact"
       eyebrow="Contact"
-      title="Let's talk"
+      title="Let's work together"
       intro="I'm open to software engineering, full-stack and backend roles. Email is the best way to reach me."
       alt
     >
       <div className="contact">
-        <div className="card contact__primary">
+        <div className="card contact__primary reveal">
           <MailIcon width={28} height={28} />
           <a className="contact__email" href={`mailto:${profile.email}`}>
             {profile.email}

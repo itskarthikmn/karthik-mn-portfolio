@@ -18,7 +18,7 @@ export function About() {
             ))}
           </ul>
         </div>
-        <dl className="facts card">
+        <dl className="facts card reveal">
           {about.facts.map((f) => (
             <div key={f.label} className="facts__row">
               <dt>{f.label}</dt>

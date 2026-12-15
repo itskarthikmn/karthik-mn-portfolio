@@ -4,8 +4,8 @@ import { ExternalLink } from "../components/ExternalLink";
 
 export function Research() {
   return (
-    <Section id="research" eyebrow="Research and publications" title="Research">
-      <article className="card paper" aria-labelledby="paper-title">
+    <Section id="research" eyebrow="Research" title="Research & publications">
+      <article className="card paper reveal" aria-labelledby="paper-title">
         <p className="paper__status">
           <span className="badge">{research.status}</span>
         </p>

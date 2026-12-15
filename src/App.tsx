@@ -9,8 +9,10 @@ import { Education } from "./sections/Education";
 import { Achievements } from "./sections/Achievements";
 import { Research } from "./sections/Research";
 import { Contact } from "./sections/Contact";
+import { useReveal } from "./hooks/useReveal";
 
 export default function App() {
+  useReveal();
   return (
     <>
       <Header />

@@ -3,10 +3,10 @@ import { Section } from "../components/Section";
 
 export function Achievements() {
   return (
-    <Section id="achievements" eyebrow="Achievements and certifications" title="Recognition" alt>
+    <Section id="achievements" eyebrow="Achievements" title="Recognition & certifications" alt>
       <ul className="award-grid">
         {achievements.map((a) => (
-          <li key={a.title} className="card award">
+          <li key={a.title} className="card award reveal">
             <p className="award__date">{a.date}</p>
             <h3>{a.title}</h3>
             <p className="award__org">{a.org}</p>
@@ -15,7 +15,7 @@ export function Achievements() {
         ))}
       </ul>
 
-      <article className="card volunteer" aria-labelledby="volunteer-title">
+      <article className="card volunteer reveal" aria-labelledby="volunteer-title">
         <p className="eyebrow">Volunteering · {volunteering.date}</p>
         <h3 id="volunteer-title">{volunteering.title}</h3>
         <p className="award__org">
