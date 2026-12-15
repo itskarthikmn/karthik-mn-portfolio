@@ -40,9 +40,6 @@ export function Header() {
       </a>
       <div className="container site-header__inner">
         <a href="#home" className="brand" aria-label={`${profile.name}, back to top`}>
-          <span className="brand__mark" aria-hidden="true">
-            KM
-          </span>
           <span className="brand__name" aria-hidden="true">
             {profile.name}
           </span>
@@ -75,6 +72,9 @@ export function Header() {
           </ul>
         </nav>
 
+        <a href={`mailto:${profile.email}`} className="btn btn--primary btn--sm header-cta">
+          Email me
+        </a>
         <button type="button" className="icon-btn" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
           {theme === "dark" ? <SunIcon /> : <MoonIcon />}
         </button>

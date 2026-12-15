@@ -6,14 +6,14 @@ export function Projects() {
   return (
     <Section
       id="projects"
-      eyebrow="Featured projects"
-      title="Selected work"
-      intro="Full-stack web, Android and deep learning projects, strongest first."
-      alt
+      index={4}
+      eyebrow="Case studies"
+      title={<>Selected <em>work</em></>}
+      intro="Five projects, strongest first. Each shows the problem, my role, what I built and the stack."
     >
-      <div className="projects">
+      <div className="cases">
         {projects.map((p, i) => (
-          <ProjectCard key={p.id} project={p} featured={i < 2} />
+          <ProjectCard key={p.id} project={p} index={i + 1} />
         ))}
       </div>
     </Section>

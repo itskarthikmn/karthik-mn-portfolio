@@ -19,8 +19,9 @@ export function Contact() {
   return (
     <Section
       id="contact"
+      index={8}
       eyebrow="Contact"
-      title="Let's work together"
+      title={<>Let's <em>talk</em></>}
       intro="I'm open to software engineering, full-stack and backend roles. Email is the best way to reach me."
       alt
     >

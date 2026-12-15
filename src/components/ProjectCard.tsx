@@ -10,53 +10,77 @@ const placeholderIcon: Record<string, ReactElement> = {
   "personal-ai-jarvis": <MicIcon />,
 };
 
-export function ProjectCard({ project: p, featured }: { project: Project; featured: boolean }) {
+/** A compact engineering case study: small thumbnail, problem, role, build notes, stack, links. */
+export function ProjectCard({ project: p, index }: { project: Project; index: number }) {
   const titleId = `project-${p.id}`;
   return (
-    <article className={`card project reveal${featured ? " project--featured" : ""}`} aria-labelledby={titleId}>
-      <div className="project__inner">
-        <div className="project__media">
-          {p.liveUrl && <span className="live-pill">Live</span>}
+    <article className="case reveal" aria-labelledby={titleId}>
+      <div className="case__aside">
+        <p className="case__num" aria-hidden="true">
+          {String(index).padStart(2, "0")}
+        </p>
+        <div className="case__thumb">
           {p.image ? (
             <img src={p.image.src} alt={p.image.alt} width={1200} height={750} loading="lazy" decoding="async" />
           ) : (
-            <div className="project__placeholder" aria-hidden="true">
+            <div className="case__placeholder" aria-hidden="true">
               {placeholderIcon[p.id]}
-              <span>{p.subtitle}</span>
             </div>
           )}
+          {p.liveUrl && <span className="live-pill">Live</span>}
         </div>
-        <div className="project__body">
-          <p className="project__meta">
-            {p.period}
-            {p.context ? ` · ${p.context}` : ""}
-          </p>
-          <h3 id={titleId}>
-            {p.title}
-            <span className="project__subtitle">{p.subtitle}</span>
-          </h3>
-          <p className="project__summary">{p.summary}</p>
+        <dl className="case__meta">
+          <div>
+            <dt>Year</dt>
+            <dd>{p.period}</dd>
+          </div>
+          <div>
+            <dt>Role</dt>
+            <dd>{p.role}</dd>
+          </div>
+          {p.context && (
+            <div>
+              <dt>Context</dt>
+              <dd>{p.context}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+
+      <div className="case__body">
+        <h3 id={titleId}>
+          {p.title}
+          <span className="case__subtitle">{p.subtitle}</span>
+        </h3>
+        <div className="case__problem">
+          <p className="case__label">Problem</p>
+          <p>{p.problem}</p>
+        </div>
+        <div>
+          <p className="case__label">What I built</p>
           <ul className="bullets">
             {p.highlights.map((h) => (
               <li key={h}>{h}</li>
             ))}
           </ul>
-          {p.facts && (
-            <details className="project__facts">
-              <summary>2026 season at a glance</summary>
-              <dl>
-                {p.facts.map((f) => (
-                  <div key={f.label}>
-                    <dt>{f.label}</dt>
-                    <dd>{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
-          )}
+        </div>
+        {p.facts && (
+          <details className="case__facts">
+            <summary>2026 season at a glance</summary>
+            <dl>
+              {p.facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        )}
+        <div className="case__foot">
           <Tags items={p.stack} label={`${p.title} technologies`} />
           {(p.liveUrl || p.codeUrl || p.extraLinks?.length) && (
-            <div className="project__links">
+            <div className="case__links">
               {p.liveUrl && (
                 <ExternalLink href={p.liveUrl} className="btn btn--primary btn--sm">
                   Live site
@@ -64,7 +88,7 @@ export function ProjectCard({ project: p, featured }: { project: Project; featur
               )}
               {p.codeUrl && (
                 <ExternalLink href={p.codeUrl} className="btn btn--ghost btn--sm" icon={false}>
-                  <GitHubIcon /> Source code
+                  <GitHubIcon /> Code
                 </ExternalLink>
               )}
               {p.extraLinks?.map((l) => (

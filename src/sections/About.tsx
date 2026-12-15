@@ -3,29 +3,24 @@ import { Section } from "../components/Section";
 
 export function About() {
   return (
-    <Section id="about" eyebrow="About me" title="Building software for real users">
+    <Section id="about" index={1} eyebrow="About" title={<>From coursework <em>to production</em></>}>
       <div className="about">
         <div className="about__text">
           {about.paragraphs.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
-          <h3 className="about__subhead">Roles I'm looking for</h3>
-          <ul className="chips" aria-label="Target roles">
-            {profile.targetRoles.map((r) => (
-              <li key={r} className="chip">
+        </div>
+        <div className="about__side reveal">
+          <h3 className="about__subhead">Roles I'm targeting</h3>
+          <ul className="roles" aria-label="Target roles">
+            {profile.targetRoles.map((r, i) => (
+              <li key={r}>
+                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 {r}
               </li>
             ))}
           </ul>
         </div>
-        <dl className="facts card reveal">
-          {about.facts.map((f) => (
-            <div key={f.label} className="facts__row">
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </Section>
   );

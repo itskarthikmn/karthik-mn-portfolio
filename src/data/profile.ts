@@ -15,6 +15,10 @@ export interface Project {
   period: string;
   context?: string;
   stack: string[];
+  /** The problem the project solves, in one sentence (from the profile audit). */
+  problem: string;
+  /** Your role on the project. */
+  role: string;
   summary: string;
   highlights: string[];
   image?: { src: string; alt: string };
@@ -55,8 +59,9 @@ export const profile = {
   name: "Karthik M N",
   role: "Junior Software Developer",
   company: "Swan Digital Solutions",
+  title: "Information Science Engineer",
   tagline:
-    "Software developer building full-stack web and Android applications, with hands-on AI/ML project experience.",
+    "Information Science engineer building software across the web, mobile and machine learning, from database to deployed product.",
   location: "Bengaluru, India",
   email: "thekarthikmn@gmail.com",
   phone: "",
@@ -77,10 +82,10 @@ export const profile = {
 
 export const about = {
   paragraphs: [
-    "I'm a Junior Software Developer at Swan Digital Solutions and a 2026 Information Science and Engineering graduate from Sir M. Visvesvaraya Institute of Technology, Bengaluru.",
+    "I'm an Information Science and Engineering graduate (2026, First Class with Distinction) from Sir M. Visvesvaraya Institute of Technology, Bengaluru, now working as a Junior Software Developer at Swan Digital Solutions.",
     "I like building software for real users. I built the website for Bandhavya Trophy, a local cricket tournament, covering player registration, teams, schedules and results. I also built Fresh Fruits, an online fruit store with Firebase sign-in, Firestore and Razorpay checkout. During my MindMatrix internship, rated Excellent, I built Anthar-Jala Watch, an Android app that maps community borewell data.",
     "I work mainly with React, TypeScript, Express.js, Supabase, Firebase, Kotlin and Python. In a four-member final-year project on breast cancer classification, I prepared and augmented the image data and assisted with model training. I also use AI-assisted development tools in my projects.",
-    "I'm open to software engineering, full-stack and backend roles.",
+    "I'm open to software engineering roles, including full-stack, backend and applied AI/ML work.",
   ],
   facts: [
     { label: "Current role", value: "Junior Software Developer, Swan Digital Solutions" },
@@ -91,45 +96,51 @@ export const about = {
   ],
 };
 
-export const skillGroups: { group: string; skills: string[] }[] = [
-  { group: "Languages", skills: ["TypeScript", "JavaScript", "Python", "Java", "Kotlin", "SQL"] },
+export interface Capability {
+  area: string;
+  skills: string[];
+  /** Where the skill is demonstrated. Project names match the case studies below. */
+  appliedIn?: string[];
+}
+
+export const capabilities: Capability[] = [
   {
-    group: "Web",
-    skills: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "REST APIs",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-      "Bootstrap",
-      "Razorpay integration",
-    ],
+    area: "Programming languages",
+    skills: ["TypeScript", "JavaScript", "Python", "Java", "Kotlin", "SQL"],
   },
   {
-    group: "Databases",
-    skills: [
-      "Supabase (PostgreSQL)",
-      "Cloud Firestore",
-      "Firebase Realtime Database",
-      "MongoDB",
-      "SQLite",
-    ],
+    area: "Full-stack web",
+    skills: ["React", "Node.js", "Express.js", "REST APIs", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"],
+    appliedIn: ["Bandhavya Trophy", "Fresh Fruits"],
   },
-  { group: "Mobile", skills: ["Android", "Jetpack Compose", "Material 3", "Google Maps API"] },
-  { group: "AI / ML", skills: ["TensorFlow / Keras", "CNNs", "OpenCV", "scikit-learn"] },
   {
-    group: "Tools & Platforms",
-    skills: [
-      "Git",
-      "GitHub",
-      "Firebase Authentication",
-      "Vercel",
-      "Android Studio",
-      "Google Colab",
-      "AI-assisted development",
-    ],
+    area: "Databases",
+    skills: ["Supabase (PostgreSQL)", "Cloud Firestore", "Firebase Realtime Database", "MongoDB", "SQLite"],
+    appliedIn: ["Bandhavya Trophy", "Fresh Fruits", "Anthar-Jala Watch", "Personal AI Jarvis"],
+  },
+  {
+    area: "Mobile",
+    skills: ["Android", "Kotlin", "Jetpack Compose", "Material 3", "Google Maps API", "GPS location"],
+    appliedIn: ["Anthar-Jala Watch"],
+  },
+  {
+    area: "AI / ML & data",
+    skills: ["TensorFlow / Keras", "CNNs", "OpenCV", "scikit-learn", "Image preprocessing & augmentation"],
+    appliedIn: ["Breast Cancer Classification", "Personal AI Jarvis"],
+  },
+  {
+    area: "Payments, auth & security",
+    skills: ["Razorpay", "Firebase Authentication", "Signed admin sessions", "Payment signature checks", "Rate limiting"],
+    appliedIn: ["Bandhavya Trophy", "Fresh Fruits"],
+  },
+  {
+    area: "Tools & platforms",
+    skills: ["Git", "GitHub", "Vercel", "Android Studio", "Google Colab", "Automated testing", "AI-assisted development"],
+  },
+  {
+    area: "CS foundations",
+    skills: ["Data structures & algorithms", "Object-oriented programming", "DBMS", "Operating systems"],
+    appliedIn: ["B.E. coursework"],
   },
 ];
 
@@ -177,6 +188,9 @@ export const projects: Project[] = [
     title: "Bandhavya Trophy",
     subtitle: "Cricket tournament platform",
     period: "2026",
+    role: "Sole developer · AI-assisted",
+    problem:
+      "Running a village cricket tournament online: registration, payment, teams, fixtures, scores and administration.",
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Express.js", "Supabase", "Razorpay"],
     summary:
       "A live full-stack website for a village cricket tournament, covering player registration, teams, fixtures, scores and administration.",
@@ -213,6 +227,8 @@ export const projects: Project[] = [
     subtitle: "Fruit e-commerce store",
     period: "2026",
     context: "Personal project",
+    role: "Sole developer · AI-assisted",
+    problem: "Selling fresh fruit online, from browsing and payment to delivery and refunds.",
     stack: [
       "React",
       "TypeScript",
@@ -244,6 +260,9 @@ export const projects: Project[] = [
     subtitle: "Groundwater monitoring Android app",
     period: "2026",
     context: "MindMatrix internship",
+    role: "Sole developer",
+    problem:
+      "Borewell owners often notice groundwater decline only after a well fails; the app lets a community log wells and see stressed areas.",
     stack: ["Kotlin", "Jetpack Compose", "Material 3", "Firebase Realtime Database", "Google Maps"],
     summary:
       "An Android app for communities to record borewells and view groundwater status on a map, so declining water levels are noticed before a well fails.",
@@ -258,7 +277,10 @@ export const projects: Project[] = [
     title: "Breast Cancer Classification",
     subtitle: "Deep learning on histopathology images",
     period: "2025 – 2026",
-    context: "Final-year project · team of four",
+    context: "Final-year project",
+    role: "Team of four · data preparation and model training support",
+    problem:
+      "Classifying breast tissue images as benign or malignant, and into eight tumour types, using the public BreakHis dataset.",
     stack: ["Python", "TensorFlow / Keras", "OpenCV", "scikit-learn", "Google Colab"],
     summary:
       "A final-year project comparing CNN and transfer learning models for two-class and eight-class classification on the public BreakHis dataset.",
@@ -275,7 +297,8 @@ export const projects: Project[] = [
     title: "Personal AI Jarvis",
     subtitle: "Desktop voice assistant",
     period: "2025",
-    context: "Team of two · with Dharshan H N",
+    role: "Team of two · with Dharshan H N",
+    problem: "Controlling a Windows PC by voice or text.",
     stack: ["Python", "OpenCV", "Eel", "SQLite", "JavaScript", "HTML / CSS"],
     summary: "A Windows desktop assistant controlled by voice or text.",
     highlights: [

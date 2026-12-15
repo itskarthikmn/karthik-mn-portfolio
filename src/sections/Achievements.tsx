@@ -3,7 +3,7 @@ import { Section } from "../components/Section";
 
 export function Achievements() {
   return (
-    <Section id="achievements" eyebrow="Achievements" title="Recognition & certifications" alt>
+    <Section id="achievements" index={6} eyebrow="Achievements" title={<>Recognition &amp; <em>certificates</em></>} alt>
       <ul className="award-grid">
         {achievements.map((a) => (
           <li key={a.title} className="card award reveal">
